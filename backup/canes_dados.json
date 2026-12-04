@@ -1,0 +1,283 @@
+[
+{
+  "model": "core.categoria",
+  "pk": 1,
+  "fields": {
+    "nome": "Acessórios"
+  }
+},
+{
+  "model": "core.categoria",
+  "pk": 2,
+  "fields": {
+    "nome": "Periféricos"
+  }
+},
+{
+  "model": "core.categoria",
+  "pk": 3,
+  "fields": {
+    "nome": "acessórios"
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 1,
+  "fields": {
+    "nome": "Notebook",
+    "preco": "3500.00",
+    "estoque": 15,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 2,
+  "fields": {
+    "nome": "Mouse",
+    "preco": "89.90",
+    "estoque": 50,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 3,
+  "fields": {
+    "nome": "Teclado Manopla",
+    "preco": "159.90",
+    "estoque": 230,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 4,
+  "fields": {
+    "nome": "Monitor",
+    "preco": "899.90",
+    "estoque": 20,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 5,
+  "fields": {
+    "nome": "Headset",
+    "preco": "249.90",
+    "estoque": 25,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 6,
+  "fields": {
+    "nome": "Webcam",
+    "preco": "199.90",
+    "estoque": 18,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 7,
+  "fields": {
+    "nome": "Pendrive",
+    "preco": "49.90",
+    "estoque": 100,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 8,
+  "fields": {
+    "nome": "SSD",
+    "preco": "399.90",
+    "estoque": 35,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 9,
+  "fields": {
+    "nome": "Impressora",
+    "preco": "799.90",
+    "estoque": 10,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 10,
+  "fields": {
+    "nome": "Cadeira Gamer",
+    "preco": "1299.90",
+    "estoque": 8,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 11,
+  "fields": {
+    "nome": "Pneu",
+    "preco": "540.00",
+    "estoque": 40,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 13,
+  "fields": {
+    "nome": "Teclado Mecânico",
+    "preco": "159.90",
+    "estoque": 130,
+    "categoria": null
+  }
+},
+{
+  "model": "core.produto",
+  "pk": 14,
+  "fields": {
+    "nome": "Copo",
+    "preco": "799.00",
+    "estoque": 5,
+    "categoria": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 1,
+  "fields": {
+    "numero": "PED001",
+    "cliente": "João Silva",
+    "produto": 1,
+    "preco_unitario": "3500.00",
+    "quantidade": 1,
+    "situacao": "PENDENTE",
+    "excluido_em": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 2,
+  "fields": {
+    "numero": "PED002",
+    "cliente": "Maria Santos",
+    "produto": 2,
+    "preco_unitario": "89.90",
+    "quantidade": 2,
+    "situacao": "CONCLUIDO",
+    "excluido_em": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 3,
+  "fields": {
+    "numero": "PED003",
+    "cliente": "Pedro Oliveira",
+    "produto": 3,
+    "preco_unitario": "159.90",
+    "quantidade": 1,
+    "situacao": "PENDENTE",
+    "excluido_em": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 4,
+  "fields": {
+    "numero": "PED004",
+    "cliente": "Ana Souza",
+    "produto": 4,
+    "preco_unitario": "899.90",
+    "quantidade": 2,
+    "situacao": "CONCLUIDO",
+    "excluido_em": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 5,
+  "fields": {
+    "numero": "PED005",
+    "cliente": "Carlos Lima",
+    "produto": 5,
+    "preco_unitario": "249.90",
+    "quantidade": 1,
+    "situacao": "PENDENTE",
+    "excluido_em": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 6,
+  "fields": {
+    "numero": "PED006",
+    "cliente": "Juliana Costa",
+    "produto": 6,
+    "preco_unitario": "199.90",
+    "quantidade": 3,
+    "situacao": "CONCLUIDO",
+    "excluido_em": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 7,
+  "fields": {
+    "numero": "PED007",
+    "cliente": "Lucas Pereira",
+    "produto": 7,
+    "preco_unitario": "49.90",
+    "quantidade": 5,
+    "situacao": "CONCLUIDO",
+    "excluido_em": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 8,
+  "fields": {
+    "numero": "PED008",
+    "cliente": "Fernanda Alves",
+    "produto": 8,
+    "preco_unitario": "399.90",
+    "quantidade": 2,
+    "situacao": "PENDENTE",
+    "excluido_em": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 9,
+  "fields": {
+    "numero": "PED009",
+    "cliente": "Rafael Gomes",
+    "produto": 9,
+    "preco_unitario": "799.90",
+    "quantidade": 1,
+    "situacao": "PENDENTE",
+    "excluido_em": null
+  }
+},
+{
+  "model": "core.pedido",
+  "pk": 10,
+  "fields": {
+    "numero": "PED010",
+    "cliente": "Camila Rocha",
+    "produto": 10,
+    "preco_unitario": "1299.90",
+    "quantidade": 1,
+    "situacao": "CONCLUIDO",
+    "excluido_em": "2026-11-27T00:34:45.279Z"
+  }
+}
+]

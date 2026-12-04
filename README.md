@@ -80,7 +80,15 @@ canes_catalogo/
 │   ├── services.py             # Cálculos e resumo do catálogo
 │   ├── views.py                # Dados e contexto das páginas
 │   ├── urls.py                 # Rotas do aplicativo
-│   └── tests.py                # Testes existentes
+│   └── tests/                  # Testes por responsabilidade
+│       ├── __init__.py
+│       ├── test_produtos.py
+│       ├── test_pedidos.py
+│       ├── test_forms.py
+│       ├── test_views.py
+│       ├── test_categorias.py
+│       ├── test_services.py
+│       └── test_inicializacao.py
 ├── .gitignore
 ├── manage.py
 ├── README.md
@@ -99,6 +107,41 @@ Para alterar os dados, use os formulários de produtos e pedidos. Os cálculos d
 No Linux e macOS, substitua `.\.venv\Scripts\python.exe` por `.venv/bin/python`.
 
 Os testes cobrem cadastro, edição, validação dos formulários, confirmação e exclusão lógica, preservação do histórico, proteção CSRF, indicadores, lista vazia e links de navegação.
+
+### Cobertura global do backend Python
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m coverage run manage.py test core --noinput
+.\.venv\Scripts\python.exe -m coverage report
+.\.venv\Scripts\python.exe -m coverage html
+.\.venv\Scripts\python.exe -m coverage json
+```
+
+A configuração em `.coveragerc` exige 100% de linhas e ramificações. Os relatórios retornam código de saída diferente de zero se a cobertura cair abaixo dessa meta. A coleta usa o arquivo `.coverage.sistema` e inclui todos os arquivos Python de execução de `core` (inclusive migrações), `config` e `manage.py`. Apenas os próprios testes são omitidos da coleta. Ferramentas de desenvolvimento em `scripts/`, dependências, JavaScript, CSS e templates não integram essa medição Python. As aplicações WSGI e ASGI são verificadas com requisições reais em memória; a inicialização por linha de comando também é testada com e sem o Django disponível.
+
+Abra `htmlcov/index.html` para inspecionar o relatório global. O relatório JSON é salvo em `coverage-global.json`. Os testes usam um banco de testes separado, sem alterar o catálogo local.
+
+### Cobertura de categorias
+
+Os testes de categorias estão em `core/tests/test_categorias.py`. Para medir linhas e ramificações e exigir 100% no escopo Python de categorias:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe -m coverage run --data-file=.coverage.categorias manage.py test core.tests.test_categorias --noinput
+.\.venv\Scripts\python.exe -m coverage json --data-file=.coverage.categorias --fail-under=0 -o coverage-categorias.json
+.\.venv\Scripts\python.exe scripts/verificar_cobertura_categorias.py
+```
+
+O escopo verificado inclui `Categoria`, o relacionamento `Produto.categoria`, `CategoriaForm`, `ProdutoForm`, as views `catalogo`, `cadastrar_categoria`, `cadastrar_produto` e `editar_produto`, além dos cálculos do resumo do catálogo. A verificação falha se houver linhas ou ramificações sem cobertura, código excluído da medição ou símbolos removidos desse escopo. O JSON desse recorte é gerado com `--fail-under=0` porque a execução isolada de categorias não exercita todos os módulos do backend; a exigência de 100% para categorias é aplicada pelo verificador. A execução global acima mantém a exigência de 100% para o backend inteiro. Os testes também conferem a renderização do modal e a exibição das categorias, mas a interação dinâmica do navegador precisa de testes próprios.
+
+Para inspecionar o relatório completo em HTML, execute:
+
+```powershell
+.\.venv\Scripts\python.exe -m coverage html --data-file=.coverage.categorias --fail-under=0 --directory=htmlcov/categorias
+```
+
+Abra `htmlcov/categorias/index.html`. Para executar a suíte inteira, use `.\.venv\Scripts\python.exe manage.py test core --noinput`.
 
 ## Configuração local
 

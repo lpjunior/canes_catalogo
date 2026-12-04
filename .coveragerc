@@ -1,0 +1,17 @@
+[run]
+branch = True
+data_file = .coverage.sistema
+source =
+    core
+    config
+    manage
+omit =
+    core/tests/*
+
+[report]
+show_missing = True
+precision = 2
+fail_under = 100
+
+[json]
+output = coverage-global.json

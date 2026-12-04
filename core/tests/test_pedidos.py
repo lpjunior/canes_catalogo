@@ -1,34 +1,13 @@
 from decimal import Decimal
 
+from django.db import IntegrityError, transaction
 from django.db.models.deletion import ProtectedError
-from django.test import Client, SimpleTestCase, TestCase
+from django.test import Client, TestCase
 from django.urls import reverse
 from django.utils import timezone
 
-from .forms import PedidoForm
-from .models import Pedido, Produto
-from .services import calcular_indicadores_pedidos
-
-
-class IndicadoresPedidosTests(SimpleTestCase):
-    def test_calculo_com_decimais_sem_modificar_os_dados_originais(self):
-        pedidos = [
-            {"preco_unitario": Decimal("0.10"), "quantidade": 3, "situacao": "PENDENTE"},
-            {"preco_unitario": Decimal("12.45"), "quantidade": 2, "situacao": "CONCLUIDO"},
-        ]
-        indicadores = calcular_indicadores_pedidos(pedidos)
-        self.assertEqual(indicadores["total_pedidos"], 2)
-        self.assertEqual(indicadores["pedidos_pendentes"], 1)
-        self.assertEqual(indicadores["pedidos_concluidos"], 1)
-        self.assertEqual(indicadores["valor_total"], Decimal("25.20"))
-        self.assertEqual(indicadores["pedidos"][0]["valor_total"], Decimal("0.30"))
-        self.assertNotIn("valor_total", pedidos[0])
-
-    def test_lista_vazia(self):
-        self.assertEqual(calcular_indicadores_pedidos([]), {
-            "pedidos": [], "total_pedidos": 0, "pedidos_pendentes": 0,
-            "pedidos_concluidos": 0, "valor_total": Decimal("0.00"),
-        })
+from ..forms import PedidoForm
+from ..models import Pedido, Produto
 
 
 class PedidosTests(TestCase):
@@ -212,3 +191,36 @@ class PedidosTests(TestCase):
     def test_navegacao(self):
         for nome in ("inicio", "catalogo"):
             self.assertContains(self.client.get(reverse(nome)), reverse("pedidos"))
+
+
+class PedidoModelTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.produto = Produto.objects.create(nome="Teclado", preco="100.00", estoque=5)
+        cls.pedido = Pedido.objects.create(
+            numero="PED-001", cliente="Ana", produto=cls.produto, preco_unitario="89.90",
+        )
+
+    def test_representacao_textual_e_valores_iniciais(self):
+        self.assertEqual(
+            str(self.pedido),
+            "Pedido PED-001 - Cliente: Ana - Produto: Teclado - Situação: PENDENTE",
+        )
+        self.assertEqual(self.pedido.quantidade, 1)
+        self.assertEqual(self.pedido.situacao, "PENDENTE")
+        self.assertIsNone(self.pedido.excluido_em)
+
+    def test_numero_unico_e_garantido_pelo_banco(self):
+        with self.assertRaises(IntegrityError), transaction.atomic():
+            Pedido.objects.create(
+                numero="PED-001", cliente="Outra pessoa", produto=self.produto,
+                preco_unitario="10.00",
+            )
+        self.assertEqual(Pedido.objects.count(), 1)
+
+    def test_atualizacao_do_preco_do_produto_preserva_preco_do_pedido(self):
+        self.produto.preco = Decimal("120.00")
+        self.produto.save(update_fields=["preco"])
+        self.pedido.refresh_from_db()
+        self.assertEqual(self.pedido.preco_unitario, Decimal("89.90"))
+        self.assertEqual(self.pedido.produto.preco, Decimal("120.00"))

@@ -1,12 +1,12 @@
 from django.db.models.deletion import ProtectedError
-from django.http import HttpRequest
+from django.http import HttpRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
-from django.views.decorators.http import require_http_methods
+from django.views.decorators.http import require_http_methods, require_POST
 
-from core.models import Pedido, Produto
+from core.models import Categoria, Pedido, Produto
 
-from .forms import PedidoForm, ProdutoForm
+from .forms import CategoriaForm, PedidoForm, ProdutoForm
 from .services import calcular_indicadores_pedidos, resumir_catalogo
 
 
@@ -17,17 +17,41 @@ def inicio(request: HttpRequest):
 
     return render(request, template, contexto)
 
+def catalogo(request: HttpRequest):
+    categoria_texto = request.GET.get("categoria", "")
+    categoria_selecionada = None
+    produtos_qs = Produto.objects.order_by("nome")
 
-def catalogo(request):
+    if ( # Verifica se a categoria é válida. limita o tamanho da string para evitar ataques de injeção de SQL e garante que a categoria seja um número inteiro válido.
+        categoria_texto.isascii() # verifica se a string contém apenas caracteres ASCII
+        and categoria_texto.isdigit() # verifica se a string contém apenas dígitos
+        and len(categoria_texto) <= 18 # verifica se a string tem no máximo 18 caracteres
+    ):
+        categoria_selecionada = int(categoria_texto)
+        produtos_qs = produtos_qs.filter(categoria=categoria_selecionada)
+
     produtos = list(
-        Produto.objects.order_by("nome").values("id", "nome", "preco", "estoque")
+        produtos_qs.values("id", "nome", "preco", "estoque", "categoria__nome")
     )
 
     contexto = resumir_catalogo(produtos)
     contexto["titulo"] = "Catálogo CANES"
-
+    contexto["categorias"] = Categoria.objects.order_by("nome")
+    contexto["categoria_selecionada"] = categoria_selecionada
+    
     return render(request, "core/catalogo.html", contexto)
 
+@require_POST # decorator que garante que a view só aceite requisições do tipo POST, caso contrário retorna um erro 405 Method Not Allowed.
+def cadastrar_categoria(request: HttpRequest):
+    form = CategoriaForm(request.POST)
+    if not form.is_valid():
+        return JsonResponse({"errors": form.errors}, status=400)
+
+    categoria = form.save()
+    return JsonResponse(
+        {"categoria": {"id": categoria.pk, "nome": categoria.nome}},
+        status=201,
+    )
 
 def pedidos(request: HttpRequest):
     lista_pedidos = list(
@@ -115,6 +139,7 @@ def cadastrar_produto(request: HttpRequest):
         "titulo": "Cadastrar Produto",
         "form": form,
         "texto_botao": "Salvar produto",
+        "categoria_form": CategoriaForm(auto_id="categoria_%s"),
         "descricao": "Preencha os campos para adicionar um produto ao catálogo da CANES."
     }
 
@@ -137,7 +162,8 @@ def editar_produto(request: HttpRequest, produto_id: int):
         "titulo": f"Editar Produto - {produto.nome}",
         "form": form,
         "texto_botao": "Salvar alterações",
-        "descricao": "Preencha os campos para editar o produto no catálogo da CANES."
+        "descricao": "Preencha os campos para editar o produto no catálogo da CANES.",
+        "categoria_form": CategoriaForm(auto_id="categoria_%s"),
     }
 
     return render(request, "core/formulario_produto.html", contexto)

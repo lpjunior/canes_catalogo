@@ -1,10 +1,23 @@
 from django.db import models
 
 
+class Categoria(models.Model):
+    nome = models.CharField(max_length=80, null=False, unique=True)
+
+    def __str__(self):
+        return self.nome
+    
 class Produto(models.Model):
     nome = models.CharField(max_length=120, null=False)
     preco = models.DecimalField(max_digits=10, decimal_places=2, null=False)
     estoque = models.PositiveIntegerField(default=0)
+    categoria = models.ForeignKey(
+        Categoria, 
+        on_delete=models.PROTECT, # Protege a integridade referencial, impedindo a exclusão de uma categoria que possui produtos associados.
+        related_name="produtos",
+        null=True,
+        blank=True
+    )
 
     def __str__(self):
         return f"{self.nome} - R$ {self.preco} - Estoque: {self.estoque}"

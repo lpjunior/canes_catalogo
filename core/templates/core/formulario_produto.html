@@ -1,6 +1,15 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
 {% block title %}{{ titulo }} | CANES{% endblock %}
+
+{% block estilos %}
+  {{ block.super }}
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer">
+{% endblock %}
 
 {% block conteudo %}
 
@@ -13,7 +22,7 @@
 <section class="cadastro-produto" aria-labelledby="dados-produto-titulo">
   <div class="cabecalho-lista">
     <h2 id="dados-produto-titulo">Dados do produto</h2>
-    <p>Todos os campos são obrigatórios.</p>
+    <p>Nome, preço e estoque são obrigatórios. A categoria é opcional.</p>
   </div>
 
   <form method="post"
@@ -42,7 +51,26 @@
         {{ form.estoque.errors }}
         <small>Informe zero se o produto estiver esgotado.</small>
       </div>
+
     </div>
+
+    <div class="campo">
+      {{ form.categoria.label_tag }}
+      <div class="seletor-categoria">
+        {{ form.categoria }}
+        <button type="button"
+                class="adicionar-categoria"
+                id="adicionar-categoria"
+                aria-label="Adicionar categoria"
+                aria-haspopup="dialog"
+                aria-controls="modal-categoria">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          <span>Nova categoria</span>
+        </button>
+      </div>
+      {{ form.categoria.errors }}
+    </div>
+    <p id="status-categoria" class="status-categoria" role="status"></p>
 
     <div class="acoes-formulario">
       <button type="submit">{{ texto_botao}}</button>
@@ -53,5 +81,32 @@
     </div>
   </form>
 </section>
+
+<dialog id="modal-categoria"
+        class="modal-categoria"
+        aria-labelledby="titulo-modal-categoria"
+        aria-describedby="descricao-modal-categoria">
+  <form method="post"
+        action="{% url 'cadastrar_categoria' %}"
+        class="formulario-produto"
+        id="formulario-categoria">
+    {% csrf_token %}
+    <div class="cabecalho-lista">
+      <h2 id="titulo-modal-categoria">Nova categoria</h2>
+      <p id="descricao-modal-categoria">Informe o nome para cadastrar uma nova categoria. Nomes já cadastrados não podem ser repetidos, mesmo com letras maiúsculas ou minúsculas diferentes.</p>
+    </div>
+    <div class="campo">
+      {{ categoria_form.nome.label_tag }}
+      {{ categoria_form.nome }}
+      <ul id="erros-categoria" class="errorlist" role="alert" hidden></ul>
+    </div>
+    <div class="acoes-formulario">
+      <button type="submit">Salvar categoria</button>
+      <button type="button" class="botao-secundario" id="cancelar-categoria">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="{% static 'core/js/formulario_produto.js' %}" defer></script>
 
 {% endblock %}

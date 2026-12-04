@@ -51,7 +51,7 @@
         {% endif %}
       </div>
       <p class="cliente">
-        {% if item.categoria %}{{ item.categoria }}{% else %}Produto Canes{% endif %}
+        {% if item.categoria__nome %}{{ item.categoria__nome }}{% else %}Produto Canes{% endif %}
       </p>
       <dl>
         {% if item.descricao %}

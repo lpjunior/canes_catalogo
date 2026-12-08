@@ -33,6 +33,7 @@ def resumir_catalogo(produtos):
         "produtos": produtos_calculados,
         "quantidade_produtos": len(produtos),
         "quantidade_total_unidades": quantidade_total_unidades,
+        "quantidade_disponiveis": len(produtos) - quantidade_indisponiveis,
         "quantidade_indisponiveis": quantidade_indisponiveis,
         "valor_total_estoque": valor_total_estoque,
     }

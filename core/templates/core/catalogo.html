@@ -12,21 +12,13 @@
   <div class="indicador">
     <span>Total de produtos</span>
     <strong>
-        {% if total_produtos is not None %}
-        {{ total_produtos }}
-        {% else %}
-        {{ produtos|length }}
-        {% endif %}
+        {{ quantidade_produtos|default:"0" }}
     </strong>
   </div>
   <div class="indicador">
     <span>Disponíveis</span>
     <strong>
-        {% if produtos_disponiveis is not None %}
-        {{ produtos_disponiveis }}
-        {% else %}
-        {{ produtos|length }}
-        {% endif %}
+        {{ quantidade_disponiveis|default:"0" }}
     </strong>
   </div>
   <div class="indicador">

@@ -49,8 +49,12 @@ class ResumoCatalogoTests(SimpleTestCase):
 
     def test_lista_vazia(self):
         self.assertEqual(resumir_catalogo([]), {
-            "produtos": [], "quantidade_produtos": 0, "quantidade_total_unidades": 0,
-            "quantidade_indisponiveis": 0, "valor_total_estoque": Decimal("0.00"),
+            "produtos": [], 
+            "quantidade_produtos": 0, 
+            "quantidade_total_unidades": 0,
+            "quantidade_disponiveis": 0,
+            "quantidade_indisponiveis": 0, 
+            "valor_total_estoque": Decimal("0.00"),
         })
 
     def test_resumo_com_estoque_e_esgotado_preserva_dados_e_categorias(self):
@@ -62,6 +66,7 @@ class ResumoCatalogoTests(SimpleTestCase):
         resumo = resumir_catalogo(produtos)
         self.assertEqual(resumo["quantidade_produtos"], 2)
         self.assertEqual(resumo["quantidade_total_unidades"], 3)
+        self.assertEqual(resumo["quantidade_disponiveis"], 1)
         self.assertEqual(resumo["quantidade_indisponiveis"], 1)
         self.assertEqual(resumo["valor_total_estoque"], Decimal("0.30"))
         self.assertEqual(resumo["produtos"][0]["valor_em_estoque"], Decimal("0.30"))

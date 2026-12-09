@@ -27,7 +27,13 @@ SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or secrets.token_urlsafe(50)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = [
+    host.strip() 
+    for host in os.getenv(
+        'ALLOWED_HOSTS', ''
+    ).split(',') 
+    if host.strip()
+]
 
 
 # Application definition

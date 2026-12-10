@@ -19,5 +19,14 @@
                 <a href="{% url 'catalogo' %}#lista-titulo">Editar produto</a>
             </div>
         </details>
+        {% if user.is_authenticated %}
+        <div class="nav-conta">
+            <span class="nav-usuario">Olá, {{ user.first_name|default:"Usuário" }}</span>
+            <form method="post" action="{% url 'logout' %}" class="nav-logout">
+                {% csrf_token %}
+                <button type="submit">Sair</button>
+            </form>
+        </div>
+        {% endif %}
     </nav>
 </header>

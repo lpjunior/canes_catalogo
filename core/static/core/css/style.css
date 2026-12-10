@@ -57,6 +57,53 @@ nav a[aria-current] {
   color: white;
   font-weight: 700;
 }
+.nav-conta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
+  margin-left: auto;
+  color: #e0ebfa;
+  font-size: 0.9rem;
+}
+.nav-usuario {
+  overflow-wrap: anywhere;
+}
+.nav-logout {
+  margin: 0;
+}
+.nav-logout button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #74b9ff;
+  border-radius: 8px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.nav-logout button:hover {
+  background: #1e4568;
+}
+.nav-logout button:focus-visible {
+  outline: 3px solid #74b9ff;
+  outline-offset: 3px;
+}
+@media (max-width: 600px) {
+  .nav-conta {
+    width: 100%;
+    margin-left: 0;
+    padding-top: 16px;
+    border-top: 1px solid #526579;
+    justify-content: space-between;
+  }
+  .nav-usuario {
+    flex: 1;
+    min-width: 0;
+  }
+}
 .menu-dropdown {
   position: relative;
   flex-shrink: 0;
@@ -675,4 +722,69 @@ footer {
 .aviso p {
     margin: 0;
     color: #34495e;
+}
+
+/* Autenticação: os mesmos campos, cards e ações dos demais formulários. */
+.area-autenticacao {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.introducao-autenticacao {
+  text-align: center;
+}
+.formulario-autenticacao {
+  gap: 20px;
+  padding: 32px;
+}
+.cabecalho-autenticacao {
+  margin-bottom: 4px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.ajuda-autenticacao {
+  color: var(--muted);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.ajuda-autenticacao ul {
+  margin: 0;
+  padding-left: 20px;
+}
+.ajuda-autenticacao li + li {
+  margin-top: 4px;
+}
+.mensagem-autenticacao,
+.erros-autenticacao {
+  padding: 16px 20px;
+  border: 1px solid #b6dfce;
+  border-radius: 10px;
+  background: #e1f5ec;
+  color: #086344;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.mensagem-autenticacao {
+  margin: 0 0 20px;
+}
+.erros-autenticacao {
+  border-color: #e6b5b3;
+  background: #fff1f0;
+  color: #a12622;
+}
+.formulario-autenticacao .acoes-formulario {
+  gap: 12px;
+  padding-top: 20px;
+}
+.formulario-autenticacao .acoes-formulario > * {
+  flex: 1 1 180px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .formulario-autenticacao {
+    padding: 22px;
+  }
+  .formulario-autenticacao .acoes-formulario > * {
+    flex-basis: auto;
+  }
 }

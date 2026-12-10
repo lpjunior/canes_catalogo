@@ -1,0 +1,17 @@
+{% if form.non_field_errors %}
+  <div class="erros-autenticacao" role="alert">{{ form.non_field_errors }}</div>
+{% endif %}
+{% for campo in form %}
+  {% if campo.is_hidden %}
+    {{ campo }}
+  {% else %}
+    <div class="campo">
+      {{ campo.label_tag }}
+      {{ campo }}
+      {% if campo.help_text %}
+        <div id="{{ campo.auto_id }}_helptext" class="ajuda-autenticacao">{{ campo.help_text }}</div>
+      {% endif %}
+      {% if campo.errors %}<div role="alert">{{ campo.errors }}</div>{% endif %}
+    </div>
+  {% endif %}
+{% endfor %}

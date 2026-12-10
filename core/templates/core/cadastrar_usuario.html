@@ -1,0 +1,34 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Criar conta | CANES{% endblock %}
+
+{% block conteudo %}
+<div class="area-autenticacao">
+  <div class="introducao introducao-autenticacao">
+    <p class="sobretitulo">Conta CANES</p>
+    <h1>Criar conta</h1>
+    <p>Informe seus dados e defina uma senha para acessar o sistema.</p>
+  </div>
+
+  <section aria-labelledby="titulo-cadastrar_usuario">
+    {% if messages %}
+      {% for mensagem in messages %}
+        <p class="mensagem-autenticacao" role="status">{{ mensagem }}</p>
+      {% endfor %}
+    {% endif %}
+    <form method="post" class="formulario-produto formulario-autenticacao" novalidate>
+      {% csrf_token %}
+      <div class="cabecalho-lista cabecalho-autenticacao">
+        <h2 id="titulo-cadastrar_usuario">Dados de acesso</h2>
+        <p>Todos os campos são obrigatórios.</p>
+      </div>
+      {% include 'core/partials/_campos_autenticacao.html' %}
+
+      <div class="acoes-formulario">
+        <button type="submit">Cadastrar</button>
+        <a href="{% url 'login' %}">Já tenho uma conta</a>
+      </div>
+    </form>
+  </section>
+</div>
+{% endblock %}

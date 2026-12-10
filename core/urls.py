@@ -1,4 +1,7 @@
 from django.urls import path
+from django.contrib.auth.views import LoginView, LogoutView
+
+from .forms.auth_forms import LoginEmailForm
 
 from . import views
 
@@ -14,4 +17,18 @@ urlpatterns = [
     path(route='categorias/nova/', view=views.cadastrar_categoria, name='cadastrar_categoria'),
     path(route='produtos/<int:produto_id>/editar/', view=views.editar_produto, name='editar_produto'),
     path(route='produtos/<int:produto_id>/excluir/', view=views.excluir_produto, name='excluir_produto'),
+
+    path(
+        route='entrar/', 
+         view=LoginView.as_view(
+             template_name='core/login.html',
+             authentication_form=LoginEmailForm,
+             redirect_authenticated_user=True,
+             next_page='inicio',
+         ),
+         name='login'),
+    path(route='cadastrar/', view=views.cadastrar_usuario, name='signup'),
+    path(route='sair/', 
+         view=LogoutView.as_view(next_page='login'), 
+         name='logout'),
 ]

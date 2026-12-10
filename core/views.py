@@ -1,12 +1,15 @@
+from django.contrib import messages
 from django.db.models.deletion import ProtectedError
 from django.http import HttpRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_http_methods, require_POST
 
-from core.models import Categoria, Pedido, Produto
-
-from .forms import CategoriaForm, PedidoForm, ProdutoForm
+from .forms.auth_forms import CadastrarUsuarioForm
+from .forms.categoria_forms import CategoriaForm
+from .forms.pedido_forms import PedidoForm
+from .forms.produto_forms import ProdutoForm
+from .models import Categoria, Pedido, Produto
 from .services import calcular_indicadores_pedidos, resumir_catalogo
 
 
@@ -187,3 +190,31 @@ def excluir_produto(request: HttpRequest, produto_id: int):
     }
 
     return render(request, "core/confirmar_exclusao.html", contexto)
+
+@require_http_methods(["GET", "POST"])
+def cadastrar_usuario(request: HttpRequest):
+    if request.user.is_authenticated:
+        return redirect("inicio")
+
+    formulario = CadastrarUsuarioForm(
+        request.POST if request.method == "POST" else None
+    )
+    
+    if request.method == "POST" and formulario.is_valid():
+        formulario.save()
+
+        messages.success(
+            request, 
+            "Usuário cadastrado com sucesso! Faça login para continuar."
+        )
+
+        return redirect("login")
+
+    contexto = {
+        "titulo": "Criar conta",
+        "form": formulario,
+        "texto_botao": "Cadastrar",
+        "descricao": "Preencha os campos para criar uma nova conta de usuário.",
+    }
+
+    return render(request, "core/cadastrar_usuario.html", contexto)

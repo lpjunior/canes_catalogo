@@ -57,7 +57,8 @@ nav a[aria-current] {
   color: white;
   font-weight: 700;
 }
-.nav-conta {
+.nav-conta,
+.nav-acesso {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -69,6 +70,23 @@ nav a[aria-current] {
 }
 .nav-usuario {
   overflow-wrap: anywhere;
+}
+.nav-acesso a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.nav-acesso .nav-cadastro {
+  border-color: #74b9ff;
+  color: white;
+}
+.nav-acesso a:hover,
+.nav-acesso a[aria-current="page"] {
+  background: #1e4568;
 }
 .nav-logout {
   margin: 0;
@@ -92,7 +110,8 @@ nav a[aria-current] {
   outline-offset: 3px;
 }
 @media (max-width: 600px) {
-  .nav-conta {
+  .nav-conta,
+  .nav-acesso {
     width: 100%;
     margin-left: 0;
     padding-top: 16px;
@@ -747,6 +766,26 @@ footer {
   font-size: 0.8rem;
   overflow-wrap: anywhere;
 }
+.formulario-autenticacao .permanecer-logado {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  cursor: pointer;
+}
+.formulario-autenticacao .permanecer-logado input {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  accent-color: var(--blue);
+}
+.opcao-sessao small {
+  display: block;
+  margin: 4px 0 0 28px;
+}
 .ajuda-autenticacao ul {
   margin: 0;
   padding-left: 20px;
@@ -786,5 +825,54 @@ footer {
   }
   .formulario-autenticacao .acoes-formulario > * {
     flex-basis: auto;
+  }
+}
+
+/* Vitrine pública: imagens e preços no mesmo padrão dos cards do catálogo. */
+.vitrine-produtos .card-vitrine {
+  padding: 0;
+  overflow: hidden;
+}
+.imagem-vitrine {
+  aspect-ratio: 4 / 3;
+  border-bottom: 1px solid var(--line);
+  background: #f3f7fc;
+}
+.imagem-vitrine img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 20px;
+  object-fit: contain;
+}
+.conteudo-vitrine {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 24px;
+}
+.conteudo-vitrine .cliente {
+  margin: 16px 0 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.conteudo-vitrine .preco-vitrine {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.preco-vitrine > div {
+  flex-wrap: wrap;
+  margin-top: 0;
+}
+.preco-vitrine dd {
+  color: var(--blue);
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+@media (max-width: 600px) {
+  .conteudo-vitrine {
+    padding: 22px;
   }
 }

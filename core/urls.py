@@ -31,4 +31,6 @@ urlpatterns = [
     path(route='sair/', 
          view=LogoutView.as_view(next_page='login'), 
          name='logout'),
+
+    path(route='vitrine/', view=views.vitrine, name='vitrine'),
 ]

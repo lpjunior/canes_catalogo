@@ -98,3 +98,28 @@ class AutenticacaoTests(TestCase):
         self.assertRedirects(resposta, reverse('login'))
         self.assertNotIn('_auth_user_id', cliente.session)
         self.assertNotContains(resposta, 'class="nav-conta"')
+
+    def test_navbar_respeita_estado_de_autenticacao(self):
+        for rota in ['login', 'signup']:
+            resposta = self.client.get(reverse(rota))
+            nav = resposta.content.decode().split('<nav ', 1)[1].split('</nav>', 1)[0]
+            self.assertIn(f'href="{reverse("vitrine")}"', nav)
+            self.assertIn(f'href="{reverse("login")}"', nav)
+            self.assertIn(f'href="{reverse("signup")}"', nav)
+            self.assertIn('aria-current="page"', nav)
+            for destino in ['catalogo', 'cadastrar_produto', 'cadastrar_pedido', 'logout']:
+                self.assertNotIn(f'="{reverse(destino)}"', nav)
+        self.client.force_login(self.criar_usuario())
+        resposta = self.client.get(reverse('inicio'))
+        nav = resposta.content.decode().split('<nav ', 1)[1].split('</nav>', 1)[0]
+        for destino in ['catalogo', 'cadastrar_produto', 'cadastrar_pedido', 'logout']:
+            self.assertIn(f'="{reverse(destino)}"', nav)
+        self.assertNotIn(f'href="{reverse("login")}"', nav)
+        self.assertNotIn(f'href="{reverse("signup")}"', nav)
+
+    def test_permanecer_logado_apenas_indicado(self):
+        resposta = self.client.get(reverse('login'))
+        self.assertContains(resposta, 'Permanecer logado')
+        self.assertContains(resposta, 'Em breve.')
+        self.assertContains(resposta, 'aria-describedby="ajuda-permanecer-logado" disabled')
+        self.assertNotContains(self.client.get(reverse('signup')), 'Permanecer logado')

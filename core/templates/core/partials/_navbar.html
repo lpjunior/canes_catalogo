@@ -4,6 +4,8 @@
     <nav aria-label="Navegação principal">
         <a href="{% url 'inicio' %}">CANES</a>
         <a href="{% url 'inicio' %}"{% if pagina == 'inicio' %} aria-current="page"{% endif %}>Início</a>
+        <a href="{% url 'vitrine' %}"{% if pagina == 'vitrine' %} aria-current="page"{% endif %}>Vitrine</a>
+        {% if user.is_authenticated %}
         <a href="{% url 'catalogo' %}"{% if pagina == 'catalogo' %} aria-current="page"{% endif %}>Catálogo</a>
         <details class="menu-dropdown{% if pagina == 'pedidos' or pagina == 'cadastrar_pedido' or pagina == 'editar_pedido' or pagina == 'excluir_pedido' %} ativo{% endif %}">
             <summary aria-controls="submenu-pedidos">Pedidos</summary>
@@ -19,13 +21,17 @@
                 <a href="{% url 'catalogo' %}#lista-titulo">Editar produto</a>
             </div>
         </details>
-        {% if user.is_authenticated %}
         <div class="nav-conta">
             <span class="nav-usuario">Olá, {{ user.first_name|default:"Usuário" }}</span>
             <form method="post" action="{% url 'logout' %}" class="nav-logout">
                 {% csrf_token %}
                 <button type="submit">Sair</button>
             </form>
+        </div>
+        {% else %}
+        <div class="nav-acesso">
+            <a href="{% url 'login' %}"{% if pagina == 'login' %} aria-current="page"{% endif %}>Entrar</a>
+            <a href="{% url 'signup' %}" class="nav-cadastro"{% if pagina == 'signup' %} aria-current="page"{% endif %}>Criar conta</a>
         </div>
         {% endif %}
     </nav>

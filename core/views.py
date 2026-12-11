@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.contrib.auth.decorators import login_required
 from django.db.models.deletion import ProtectedError
 from django.http import HttpRequest, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -20,6 +21,7 @@ def inicio(request: HttpRequest):
 
     return render(request, template, contexto)
 
+@login_required
 def catalogo(request: HttpRequest):
     categoria_texto = request.GET.get("categoria", "")
     categoria_selecionada = None
@@ -44,6 +46,7 @@ def catalogo(request: HttpRequest):
     
     return render(request, "core/catalogo.html", contexto)
 
+@login_required
 @require_POST # decorator que garante que a view só aceite requisições do tipo POST, caso contrário retorna um erro 405 Method Not Allowed.
 def cadastrar_categoria(request: HttpRequest):
     form = CategoriaForm(request.POST)
@@ -56,6 +59,7 @@ def cadastrar_categoria(request: HttpRequest):
         status=201,
     )
 
+@login_required
 def pedidos(request: HttpRequest):
     lista_pedidos = list(
         Pedido.objects.filter(excluido_em__isnull=True).order_by("numero").values(
@@ -72,7 +76,7 @@ def pedidos(request: HttpRequest):
     
     return render(request, "core/pedidos.html", contexto)
 
-
+@login_required
 @require_http_methods(["GET", "POST"])
 def cadastrar_pedido(request: HttpRequest):
     if request.method == "POST":
@@ -91,7 +95,7 @@ def cadastrar_pedido(request: HttpRequest):
     }
     return render(request, "core/formulario_pedido.html", contexto)
 
-
+@login_required
 @require_http_methods(["GET", "POST"])
 def editar_pedido(request: HttpRequest, pedido_id: int):
     pedido = get_object_or_404(Pedido, pk=pedido_id, excluido_em__isnull=True)
@@ -112,6 +116,7 @@ def editar_pedido(request: HttpRequest, pedido_id: int):
     return render(request, "core/formulario_pedido.html", contexto)
 
 
+@login_required
 @require_http_methods(["GET", "POST"])
 def excluir_pedido(request: HttpRequest, pedido_id: int):
     pedido = get_object_or_404(Pedido, pk=pedido_id, excluido_em__isnull=True)
@@ -127,6 +132,7 @@ def excluir_pedido(request: HttpRequest, pedido_id: int):
     return render(request, "core/confirmar_exclusao_pedido.html", contexto)
 
 
+@login_required
 def cadastrar_produto(request: HttpRequest):
 
     if request.method == "POST":
@@ -149,6 +155,7 @@ def cadastrar_produto(request: HttpRequest):
     return render(request, "core/formulario_produto.html", contexto)
 
 
+@login_required
 def editar_produto(request: HttpRequest, produto_id: int):
     produto = get_object_or_404(Produto, pk=produto_id)
 
@@ -171,6 +178,8 @@ def editar_produto(request: HttpRequest, produto_id: int):
 
     return render(request, "core/formulario_produto.html", contexto)
 
+
+@login_required
 def excluir_produto(request: HttpRequest, produto_id: int):
     produto = get_object_or_404(Produto, pk=produto_id)
     erro = None
@@ -218,3 +227,35 @@ def cadastrar_usuario(request: HttpRequest):
     }
 
     return render(request, "core/cadastrar_usuario.html", contexto)
+
+
+def vitrine(request: HttpRequest):
+    """Exibe a vitrine de produtos para usuários não autenticados."""
+    categoria_texto = request.GET.get("categoria", "")
+    categoria_selecionada = None
+    produtos_qs = Produto.objects.order_by("nome")
+
+    if(
+        categoria_texto.isascii()
+        and categoria_texto.isdigit()
+        and len(categoria_texto) <= 18
+    ):
+        categoria_selecionada = int(categoria_texto)
+        produtos_qs = produtos_qs.filter(categoria=categoria_selecionada)
+
+    produtos = list(
+        produtos_qs.values("id", "nome", "preco", "estoque", "categoria__nome")
+    )
+
+    # todo: substituir a imagem padrão por uma imagem real do produto, caso exista. Por enquanto, todas as imagens são substituídas por uma imagem padrão.
+    for produto in produtos:
+        produto["imagem"] = "core/img/img_prd_default.png"
+
+    contexto = resumir_catalogo(produtos)
+    contexto.update({
+        "titulo": "Vitrine CANES",
+        "categorias": Categoria.objects.order_by("nome"),
+        "categoria_selecionada": categoria_selecionada,
+    })
+
+    return render(request, "core/vitrine.html", contexto)

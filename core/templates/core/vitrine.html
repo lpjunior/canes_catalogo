@@ -1,0 +1,73 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Vitrine | CANES{% endblock %}
+
+{% block conteudo %}
+<div class="introducao">
+  <p class="sobretitulo">Loja CANES</p>
+  <h1>{{ titulo }}</h1>
+  <p>Conheça nossos produtos. Esta página é pública e não permite cadastrar, editar ou excluir registros.</p>
+</div>
+
+<section class="acoes-formulario acoes-catalogo" aria-label="Pesquisar produtos por categoria">
+  <form method="get" action="{% url 'vitrine' %}" class="filtro-catalogo">
+    <div class="campo-filtro">
+      <label for="categoria-vitrine">Categoria</label>
+      <select id="categoria-vitrine" name="categoria" class="select-categoria">
+        <option value="">Todas as categorias</option>
+        {% for categoria in categorias %}
+          <option value="{{ categoria.pk }}" {% if categoria.pk == categoria_selecionada %}selected{% endif %}>{{ categoria.nome }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <button type="submit">Filtrar</button>
+    {% if categoria_selecionada is not None %}
+      <a class="limpar-filtro" href="{% url 'vitrine' %}">Limpar filtro</a>
+    {% endif %}
+  </form>
+</section>
+
+<section aria-labelledby="titulo-produtos-vitrine">
+  <div class="cabecalho-lista">
+    <h2 id="titulo-produtos-vitrine">Produtos disponíveis para consulta</h2>
+    <p>{{ quantidade_produtos }} produto{{ quantidade_produtos|pluralize }} na seleção.</p>
+  </div>
+  <div class="pedidos vitrine-produtos">
+    {% for item in produtos %}
+      <article class="card-vitrine">
+        <div class="imagem-vitrine">
+          <img src="{% static item.imagem|default:'core/img/img_prd_default.png' %}"
+               alt="{{ item.nome }}"
+               width="640"
+               height="480"
+               loading="lazy"
+               decoding="async">
+        </div>
+        <div class="conteudo-vitrine">
+        <div class="pedido-topo">
+          <h3>{{ item.nome }}</h3>
+          {% if item.estoque > 0 %}
+            <span class="situacao concluido">Disponível</span>
+          {% else %}
+            <span class="situacao pendente">Esgotado</span>
+          {% endif %}
+        </div>
+        <p class="cliente">{{ item.categoria__nome|default:'Sem categoria' }}</p>
+        <dl class="preco-vitrine">
+          <div>
+            <dt>Preço</dt>
+            <dd>R$ {{ item.preco|floatformat:'2g' }}</dd>
+          </div>
+        </dl>
+        </div>
+      </article>
+    {% empty %}
+      <div class="vazio">
+        <h3>Nenhum produto encontrado</h3>
+        <p>Experimente selecionar outra categoria.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

@@ -139,3 +139,9 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+# Define a duração da sessão para 30 dias
+SESSION_COOKIE_AGE = 60 * 60 * 24 * 30  # 30 dias
+
+# Permite manter a sessão após o navegador ser fechado
+SESSION_EXPIRE_AT_BROWSER_CLOSE = False

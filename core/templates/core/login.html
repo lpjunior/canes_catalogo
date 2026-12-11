@@ -1,4 +1,5 @@
 {% extends 'core/base.html' %}
+{% load static %}
 
 {% block title %}Entrar | CANES{% endblock %}
 
@@ -20,10 +21,21 @@
       {% csrf_token %}
       <div class="cabecalho-lista cabecalho-autenticacao">
         <h2 id="titulo-login">Acessar sua conta</h2>
-        <p>Todos os campos são obrigatórios.</p>
+        <p>E-mail e senha são obrigatórios.</p>
       </div>
       {% include 'core/partials/_campos_autenticacao.html' %}
       {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <div class="opcao-sessao">
+        {% comment %}TODO: implementar Permanecer logado futuramente. Sem JavaScript ou alteração da sessão nesta etapa.{% endcomment %}
+        <label class="permanecer-logado" for="permanecer-logado">
+          <input type="checkbox" 
+                 id="permanecer-logado" 
+                 name="permanecer_logado"
+                 aria-describedby="ajuda-permanecer-logado">
+          <span>Permanecer logado</span>
+        </label>
+        <small id="ajuda-permanecer-logado"></small>
+      </div>
       <div class="acoes-formulario">
         <button type="submit">Entrar</button>
         <a href="{% url 'signup' %}">Criar conta</a>
@@ -31,4 +43,5 @@
     </form>
   </section>
 </div>
+<script src="{% static 'core/js/login.js' %}"></script>
 {% endblock %}
